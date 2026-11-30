@@ -115,3 +115,6 @@ InitTestScene*.unity*
 
 .idea/
 *.xml
+
+/[Aa]ssets/[Mm]usic/
+/[Aa]ssets/[Ss]sounFX/
