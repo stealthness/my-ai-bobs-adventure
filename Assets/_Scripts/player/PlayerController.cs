@@ -1,29 +1,29 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace _Scripts
+namespace _Scripts.player
 {
     [RequireComponent(typeof(PlayerInput), typeof(PlayerMovement))]
     public class PlayerController : MonoBehaviour
     {
-        private PlayerMovement movement;
+        private PlayerMovement _movement;
 
         private void Awake()
         {
-            movement = GetComponent<PlayerMovement>();
+            _movement = GetComponent<PlayerMovement>();
         }
 
         private void OnMove(InputValue value)
         {
             if (isActiveAndEnabled)
             {
-                movement.SetHorizontalInput(value.Get<Vector2>().x);
+                _movement.SetHorizontalInput(value.Get<Vector2>().x);
             }
         }
 
         private void OnDisable()
         {
-            movement.SetHorizontalInput(0f);
+            _movement.SetHorizontalInput(0f);
         }
     }
 }
