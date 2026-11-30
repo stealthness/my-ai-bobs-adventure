@@ -78,7 +78,7 @@ A simple platformer game with the following features:
 - The player will also appear at fixed locations in the room.
 - If exiting a room through a door, the player will appear at the corresponding door in the next room.
 - If exiting a room through an open space, the player will appear at the corresponding open space in the next room.
-- The transition between rooms will be seamless, with no loading screens or interruptions to gameplay, unless special circumstances apply.
+- The transition between rooms will be seamless (ie instant), with no loading screens or interruptions to gameplay, unless special circumstances apply. For door transition there might add a short fade to black and fade back in effect to indicate the transition. For edge exit transitions, It will be instant flick to the next room. A later goal might explore adding transition of screen scrolling to the next room, but this will be a later goal and not part of the initial development.
 
 ### 2.5 Game Progression and Collectibles
 
@@ -100,7 +100,7 @@ A simple platformer game with the following features:
 - The height required to cause a fall-related death is to be determined through playtesting, but intuitively should be 3–4 times the height of Bob.
 - The player will be able to collect extra lives throughout the game.
 - If the player loses all their lives, the game will be over and a death scene will play before returning to the main menu.
-- When a player loses a life, they will respawn at the point where they entered the room. This might change if issues arise with this system.
+- When a player loses a life, they will respawn at the point where they last entered the room. This might change if issues arise with this system.
 
 **Scoring**
 
@@ -111,7 +111,7 @@ A simple platformer game with the following features:
 ### 3.1 Save and Load System
 
 - The game will have a save and load system that allows the player to save their progress and continue from where they left off, or some limited modified version that allows saving when next to a save point.
-- Any save system will be limited to a number of saves.
+- Any save system will be limited to a number of saves. But may overqrite the oldest save when the limit is reached. The number of saves will be determined through playtesting, but intuitively should be 3–5 saves.
 - Each save will store just basic information about the player's progress, such as the number of lives, score, and the state of the rooms, including which doors are unlocked.
 - The save system will be implemented using PlayerPrefs or a similar system.
 
@@ -122,18 +122,25 @@ A simple platformer game with the following features:
 
 ## 4. Technical and Development Considerations
 
-### 4.1 Reuse Existing Solutions
+### 4.1 Milestones and Development Plan
+The following milestones will be used to track the development of the game:
+- Milestone 1: Create a basic player controller that allows the player to move left and right, jump, and interact with objects.
+- Milestone 2: Create a basic room with a simple layout, including platforms, enemies, and collectibles.
+- Milestone 3: Expand the rooms to include more complex layouts, including ladders, ropes, and other interactive elements and overall layout ofroom connectivity.
+- Milestone 4: Implement a basic save and load system that allows the player to save their progress and continue from where they left off, or some limited modified version that allows saving when next to a save point.
 
+### 4.2 Reuse Existing Solutions
+- Due to the limitation that pixel-perfect display is not totaly possible in Unity, I will need to consider how to best implement the pixel art style and ensure that the game looks good on different screen sizes and resolutions.
+- Collision detection should be pixel-perfect, but I will need to consider how to best implement this and ensure that the player can interact with the environment in a way that feels natural and intuitive. When Bob hit an imoveable object, he should not be able to move through it and will not bounce off it, but should be able to slide along it. When Bob hit a movable object, he should be able to push it, but not pull it. When Bob hit a ladder or rope, he should be able to climb up and down it, but not jump off of it. When Bob hit a pole, he should be able to slide down it, but not jump off of it.
 - Try not to reinvent the wheel. Use existing assets and code where possible. For example, use the Player Input System and collision detection systems provided by Unity.
 
-### 4.2 Level Construction and Tiling
+### 4.3 Level Construction and Tiling
 
 - I have yet to decide if the game will use tiling or not.
 - I will need to consider the pros and cons of using tiling, and how it will affect the level design and performance of the game.
-- If I do use tiling, I will need to create a tilemap for each room and use the tilemap to create the level layout.
-- If I do not use tiling, I will need to create each room as a separate scene and use the scene manager to load and unload the rooms as needed.
+- I will start intially with a simple level design that does not use tiling, and then consider adding tiling later if it is deemed necessary.
 
-### 4.3 Code Quality and Project Management
+### 4.4 Code Quality and Project Management
 
 - Use best practices for coding and project management.
 - This includes using version control, writing clean and maintainable code, and following the SOLID principles of object-oriented design.
