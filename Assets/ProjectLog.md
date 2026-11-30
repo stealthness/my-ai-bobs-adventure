@@ -69,3 +69,14 @@ Review and playtest each piece before moving on, and record the prompt in the re
 ```
 Using best practice, create movement script for Bob to move left and right. Keep seperate that the moven script with player control script. Keep in mind that later will need oto add jump, action and assciated animation
 ```
+
+## Creating Music Manager
+
+First created MusicManager script just to play music. Later will add more functionality to it.
+
+Copilot promt:
+```
+Added Music Manager that will play at the start. I want to "M" to toggle music on off
+```
+
+Now have toogle music on and off with "M" key.

@@ -16,3 +16,5 @@ His `PlayerController` receives input through the `PlayerInput` component, while
 `PlayerMovement` applies movement using 2D physics. Adjust **Move Speed** on
 Bob's `PlayerMovement` component to change his speed. Jumping, interaction and
 animation are not implemented yet.
+
+Press **M** to mute or unmute the background music. Muting does not pause it.
