@@ -30,3 +30,42 @@ The outline is much more actionable now: it sets milestones, gives specific move
 - Explain how rooms will be organized for instant transitions. Since tiling and scene-per-room are still undecided, say whether the first version will keep multiple rooms in one scene or use another approach. That decision affects room exits, persistent state, and loading.
 - Set the first milestone’s acceptance checks. For example: Bob moves and jumps reliably, collides with solid platforms, and can interact with one object. Specify what “interact” means for the initial version.
 - Clarify save-limit terminology when that feature is reached. “Limited to 3–5 saves” could mean save slots or a cap on save operations; overwriting the oldest suggests slots.
+
+# Sugest outline to progresss
+
+```
+I have add a basic Bob player character and platform to the scene. break down building the project in peices, suggest an outline in progressing.
+```
+
+I’d build this as a series of small playable pieces, starting with Bob and the platform already in MainScene. The project uses Unity 6000.3.20f1 and already has the Input System package and an input actions asset, so there’s a foundation to build on.
+Suggested progression
+| Step | Build | Ready to move on when... |
+|:---:|---|---|
+| 1 | **Bob's movement:** Left/right movement, jumping, air control and solid-platform collisions. | Bob lands reliably, cannot jump repeatedly in midair, and works with keyboard and gamepad. |
+| 2 | **A small test room:** Add a floor, walls and platforms at different heights. Tune movement and camera framing. | You can consistently navigate the room and the pixel art looks acceptable at your chosen game resolution. |
+| 3 | **Collectibles and score:** Add one collectible, a score counter and the 100-point rule. | Touching it removes it and awards points exactly once. |
+| 4 | **Lives and hazards:** Add a simple hazard, three starting lives, respawning and game over. | A hazard costs one life; Bob respawns safely; losing the last life ends the run. |
+| 5 | **One patrol enemy:** Move an enemy between two points and make contact dangerous. | The enemy patrols predictably and causes the same death/respawn behaviour as a hazard. |
+| 6 | **Two connected rooms:** Add room names, matching exits and entry points, and instant transitions. | Bob can move between rooms in both directions and respawns at his most recent entry point. |
+| 7 | **Persistent run progress:** Remember collected items, unlocked doors, score and visited rooms while backtracking. | Revisiting a room does not restore collected items or relock doors. |
+| 8 | **A small complete game loop:** Add a required collectible, an optional collectible, a locked door and a win condition. | A player can start, explore, unlock the door, complete the objective and reach a win screen. |
+
+## Expand after the vertical slice
+
+1. Interactions and NPCs: add a proximity prompt, an action button and a simple conversation. Then connect one conversation or task to a door.
+2. Traversal mechanics: add ladders first, then moving, one-way and breakable platforms. Tackle ropes, swinging and poles individually once basic movement is stable.
+3. World building: create additional rooms, branching routes, hidden items, traps and enemy variations.
+4. Save and load: persist the current room and entry point, lives, score, collected items, unlocked doors and other required progress. Decide save-slot behavior before implementation.
+5. Presentation and polish: main menu, intro, death and victory scenes, sound, music, animation and backgrounds.
+6. Optional goals: achievements, more elaborate transitions and other features that don’t block the core game.
+
+## Working with Copilot
+Ask for one step at a time, with a clear result to check in Unity. For example:
+Using the existing Bob and Platform in MainScene, help me implement step 1: left/right movement and jumping using Unity’s Input System and 2D physics. Support keyboard and gamepad, prevent jumping while airborne, and explain which components and Inspector settings I need to configure. Keep the movement values adjustable.
+Review and playtest each piece before moving on, and record the prompt in the relevant commit as described in your outline. Before implementing ropes or ladders, resolve the conflicting statements about whether Bob can jump off them.
+
+# Creating Bob's movement script
+
+```
+Using best practice, create movement script for Bob to move left and right. Keep seperate that the moven script with player control script. Keep in mind that later will need oto add jump, action and assciated animation
+```

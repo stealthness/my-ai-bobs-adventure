@@ -8,3 +8,11 @@ We are creating a simple platformer game in the style of jet set willy. The play
 This game has been created as learning exercise to learn and explore the capabilities of GitHub Copilot.
 
 All the game art assets have been created by myself and are CCNC licensed. The code is also MIT licensed.
+
+## Player movement
+
+Bob moves left and right with A/D, the arrow keys, or the gamepad's left stick.
+His `PlayerController` receives input through the `PlayerInput` component, while
+`PlayerMovement` applies movement using 2D physics. Adjust **Move Speed** on
+Bob's `PlayerMovement` component to change his speed. Jumping, interaction and
+animation are not implemented yet.
