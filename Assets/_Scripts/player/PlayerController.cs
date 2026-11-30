@@ -21,9 +21,18 @@ namespace _Scripts.player
             }
         }
 
+        private void OnJump(InputValue value)
+        {
+            if (isActiveAndEnabled && value.isPressed)
+            {
+                _movement.RequestJump();
+            }
+        }
+
         private void OnDisable()
         {
             _movement.SetHorizontalInput(0f);
+            _movement.CancelJump();
         }
     }
 }

@@ -12,9 +12,10 @@ All the game art assets have been created by myself and are CCNC licensed. The c
 ## Player movement
 
 Bob moves left and right with A/D, the arrow keys, or the gamepad's left stick.
+Press Space or the gamepad's south button to jump while standing on a surface.
 His `PlayerController` receives input through the `PlayerInput` component, while
 `PlayerMovement` applies movement using 2D physics. Adjust **Move Speed** on
-Bob's `PlayerMovement` component to change his speed. Jumping, interaction and
-animation are not implemented yet.
+Bob's `PlayerMovement` component to change his speed and **Jump Speed** to tune
+his jump. Interaction and animation are not implemented yet.
 
 Press **M** to mute or unmute the background music. Muting does not pause it.

@@ -80,3 +80,11 @@ Added Music Manager that will play at the start. I want to "M" to toggle music o
 ```
 
 Now have toogle music on and off with "M" key.
+
+## Adding player Jump
+
+```
+Lets add jump to the player
+```
+
+Jump is working but theere is issue that if press jump before land then nogthing happens. A little bit of  keeping jump action in memory will be good. So if player press jump before land then when player land then jump will happen.
