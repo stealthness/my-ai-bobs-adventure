@@ -7,12 +7,18 @@ namespace _Scripts.player
     {
         [SerializeField, Min(0f)] private float moveSpeed = 4f;
         [SerializeField, Min(0f)] private float jumpSpeed = 7f;
+        [SerializeField, Min(0f)] private float coyoteTime = 0.1f;
+        [SerializeField, Min(0f)] private float jumpBufferTime = 0.1f;
 
         private Rigidbody2D _body;
         private Collider2D _collider;
         private ContactFilter2D _groundFilter;
         private float _horizontalInput;
+        private float _lastGroundedTime = float.NegativeInfinity;
+        private float _jumpRequestedTime;
         private bool _jumpRequested;
+        private bool _jumpRequestNeedsFirstCheck;
+        private bool _jumpConsumedWhileGrounded;
 
         public float HorizontalInput => _horizontalInput;
 
@@ -32,22 +38,47 @@ namespace _Scripts.player
         public void RequestJump()
         {
             _jumpRequested = true;
+            _jumpRequestNeedsFirstCheck = true;
+            _jumpRequestedTime = Time.time;
         }
 
         public void CancelJump()
         {
             _jumpRequested = false;
+            _jumpRequestNeedsFirstCheck = false;
         }
 
         private void FixedUpdate()
         {
             float verticalSpeed = _body.linearVelocity.y;
-            if (_jumpRequested && verticalSpeed <= 0f && _collider.IsTouching(_groundFilter))
+            bool grounded = _collider.IsTouching(_groundFilter);
+            if (!grounded)
             {
-                verticalSpeed = jumpSpeed;
+                _jumpConsumedWhileGrounded = false;
+            }
+            else if (!_jumpConsumedWhileGrounded && verticalSpeed <= 0f)
+            {
+                _lastGroundedTime = Time.time;
             }
 
-            _jumpRequested = false;
+            bool jumpBuffered = _jumpRequested &&
+                (_jumpRequestNeedsFirstCheck || Time.time - _jumpRequestedTime <= jumpBufferTime);
+            if (jumpBuffered && verticalSpeed <= 0f && Time.time - _lastGroundedTime <= coyoteTime)
+            {
+                verticalSpeed = jumpSpeed;
+                _lastGroundedTime = float.NegativeInfinity;
+                _jumpConsumedWhileGrounded = true;
+                CancelJump();
+            }
+            else if (_jumpRequested)
+            {
+                _jumpRequestNeedsFirstCheck = false;
+                if (Time.time - _jumpRequestedTime >= jumpBufferTime)
+                {
+                    CancelJump();
+                }
+            }
+
             _body.linearVelocity = new Vector2(_horizontalInput * moveSpeed, verticalSpeed);
         }
 
@@ -55,6 +86,8 @@ namespace _Scripts.player
         {
             _horizontalInput = 0f;
             CancelJump();
+            _lastGroundedTime = float.NegativeInfinity;
+            _jumpConsumedWhileGrounded = false;
             _body.linearVelocity = new Vector2(0f, _body.linearVelocity.y);
         }
     }

@@ -88,3 +88,17 @@ Lets add jump to the player
 ```
 
 Jump is working but theere is issue that if press jump before land then nogthing happens. A little bit of  keeping jump action in memory will be good. So if player press jump before land then when player land then jump will happen.
+
+## Adding coyetee time to the jump
+
+Before the promy some house keeping was done  on existing code and assest. A test scene been created to test the jump and coyote time. 
+
+Copilot prompt:
+```
+want to add coyeote time to BoBs jumping that is, when bob moves of the block/platform, there is brief time allowed to still complete pressing jump, also if jump is pressed a momment before bob land on ground,block/platform should allow the jump to go ahead.
+```
+
+<span style="color: #00bbbb;">RESPONSE</span>
+
+Bob now has coyote time after leaving a platform and a jump buffer before landing. Both default to 0.1 seconds and can be adjusted on the Player Movement component in the Inspector.
+Each jump consumes its ground grace period, preventing an accidental double-jump.
