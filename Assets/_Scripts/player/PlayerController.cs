@@ -3,6 +3,10 @@ using UnityEngine.InputSystem;
 
 namespace _Scripts.player
 {
+    /// <summary>
+    /// This class handles player input and translates it into movement and jump actions for the player character.
+    /// It requires a PlayerInput component for input handling and a PlayerMovement component for movement logic.
+    /// </summary>
     [RequireComponent(typeof(PlayerInput), typeof(PlayerMovement))]
     public class PlayerController : MonoBehaviour
     {
