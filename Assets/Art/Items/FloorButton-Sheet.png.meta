@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FloorButton-RedOn
+      name: FloorButton-RedUnpressed
       rect:
         serializedVersion: 2
         x: 0
@@ -132,7 +132,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FloorButton-RedOff
+      name: FloorButton-RedPressed
       rect:
         serializedVersion: 2
         x: 16
@@ -176,7 +176,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FloorButton-GreenOn
+      name: FloorButton-GreenUnpressed
       rect:
         serializedVersion: 2
         x: 48
@@ -198,7 +198,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FloorButton-GreenOff
+      name: FloorButton-GreenPressed
       rect:
         serializedVersion: 2
         x: 64
@@ -235,11 +235,11 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      FloorButton-GreenOff: 1326480848
-      FloorButton-GreenOn: 1144186530
+      FloorButton-GreenPressed: 1326480848
+      FloorButton-GreenUnpressed: 1144186530
       FloorButton-Inactive: 1336709777
-      FloorButton-RedOff: -580492019
-      FloorButton-RedOn: 341002272
+      FloorButton-RedPressed: -580492019
+      FloorButton-RedUnpressed: 341002272
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
