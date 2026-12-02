@@ -262,4 +262,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26483b12a99b46e0937e293c46843a1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Items.Coin
-  scoreValue: 1
+  scoreValue: 100

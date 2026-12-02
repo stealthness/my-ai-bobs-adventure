@@ -43,7 +43,14 @@ namespace _Scripts.Items
             
 
             _collected = true;
-            ScoreManager.Instance.AddScore(scoreValue);
+            if (!ScoreManager.Instance)
+            {
+                Debug.LogError("No ScoreManager found in the scene. Coin collection will not increase score.", this);
+            }
+            else
+            {
+                ScoreManager.Instance.AddScore(scoreValue);
+            }
             GetComponent<Collider2D>().enabled = false;
             GetComponent<Animator>().enabled = false;
             GetComponent<SpriteRenderer>().enabled = false;
