@@ -13,7 +13,8 @@ namespace _Scripts.Items
     [RequireComponent(typeof(SpriteRenderer))]
     public class Coin : MonoBehaviour
     {
-        [SerializeField, Min(1)] private int scoreValue = 1;
+        private const int DefaultScoreValue = 100;
+        [SerializeField, Min(1)] private int scoreValue = DefaultScoreValue;
 
         private AudioSource _audioSource;
         private bool _collected;
@@ -39,15 +40,10 @@ namespace _Scripts.Items
                 return;
             }
 
-            var scoreManager = FindFirstObjectByType<ScoreManager>();
-            if (!scoreManager)
-            {
-                Debug.LogError("Cannot collect coin: no active ScoreManager was found.", this);
-                return;
-            }
+            
 
             _collected = true;
-            scoreManager.AddScore(scoreValue);
+            ScoreManager.Instance.AddScore(scoreValue);
             GetComponent<Collider2D>().enabled = false;
             GetComponent<Animator>().enabled = false;
             GetComponent<SpriteRenderer>().enabled = false;
