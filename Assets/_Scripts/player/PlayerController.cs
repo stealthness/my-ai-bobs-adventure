@@ -23,6 +23,7 @@ namespace _Scripts.player
         public void SetActionable(IActionable actionable)
         {
             _currentActionable = actionable;
+            Debug.Log($"Press E: {actionable.GetActionMessage()}");
         }
 
         /// <summary>Called by an actionable object when the player leaves its range.</summary>

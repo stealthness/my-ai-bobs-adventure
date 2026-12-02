@@ -21,6 +21,7 @@ namespace _Scripts.Items
         [SerializeField] private Sprite unpressedOffSprite;
         [SerializeField] private float pressedSpriteDuration = 0.2f;
 
+        [SerializeField] private string actionMessage = "button stand is available to press";
         [SerializeField] private UnityEvent<bool> onPerformAction = new UnityEvent<bool>();
 
         private SpriteRenderer _spriteRenderer;
@@ -68,6 +69,11 @@ namespace _Scripts.Items
             }
 
             IsPressed = false;
+        }
+
+        public string GetActionMessage()
+        {
+            return actionMessage;
         }
 
         public void PerformAction()

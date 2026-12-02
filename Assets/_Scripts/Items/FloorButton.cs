@@ -49,6 +49,7 @@ namespace _Scripts.Items
 
         private void OnTriggerExit2D(Collider2D other)
         {
+           
             if (_playerContacts.Remove(other) && _playerContacts.Count == 0)
             {
                 SetPressed(false);
