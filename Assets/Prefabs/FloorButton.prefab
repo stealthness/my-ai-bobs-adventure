@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1326480848, guid: ef9605013b9978d49847d1210d57a4d6, type: 3}
+  m_Sprite: {fileID: 1144186530, guid: ef9605013b9978d49847d1210d57a4d6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -152,6 +152,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   initiallyActive: 1
-  activeOnSprite: {fileID: 1144186530, guid: ef9605013b9978d49847d1210d57a4d6, type: 3}
-  activeOffSprite: {fileID: 1326480848, guid: ef9605013b9978d49847d1210d57a4d6, type: 3}
+  activePressedSprite: {fileID: 1326480848, guid: ef9605013b9978d49847d1210d57a4d6, type: 3}
+  activeUnpressedSprite: {fileID: 1144186530, guid: ef9605013b9978d49847d1210d57a4d6, type: 3}
   inactiveSprite: {fileID: 1336709777, guid: ef9605013b9978d49847d1210d57a4d6, type: 3}
+  onPressedChanged:
+    m_PersistentCalls:
+      m_Calls: []

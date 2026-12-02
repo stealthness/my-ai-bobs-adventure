@@ -838,6 +838,30 @@ PrefabInstance:
       propertyPath: activeUnpressedSprite
       value: 
       objectReference: {fileID: 1144186530, guid: ef9605013b9978d49847d1210d57a4d6, type: 3}
+    - target: {fileID: 6468814921431476887, guid: ddb8110e73874be4595b2c3565b83f00, type: 3}
+      propertyPath: onPressedChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6468814921431476887, guid: ddb8110e73874be4595b2c3565b83f00, type: 3}
+      propertyPath: onPressedChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value:
+      objectReference: {fileID: 1800000001}
+    - target: {fileID: 6468814921431476887, guid: ddb8110e73874be4595b2c3565b83f00, type: 3}
+      propertyPath: onPressedChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _Scripts.Items.BannerRoll, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6468814921431476887, guid: ddb8110e73874be4595b2c3565b83f00, type: 3}
+      propertyPath: onPressedChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetOpen
+      objectReference: {fileID: 0}
+    - target: {fileID: 6468814921431476887, guid: ddb8110e73874be4595b2c3565b83f00, type: 3}
+      propertyPath: onPressedChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6468814921431476887, guid: ddb8110e73874be4595b2c3565b83f00, type: 3}
+      propertyPath: onPressedChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6735469027196158381, guid: ddb8110e73874be4595b2c3565b83f00, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.793
@@ -1598,6 +1622,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3560101330321527427, guid: 836525b3e94d4ed4b8159182b48c2726, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: -1806918722, guid: f4089fbff39e09a4596140e4ca2f7d29, type: 3}
+    - target: {fileID: 8483671891622209451, guid: 836525b3e94d4ed4b8159182b48c2726, type: 3}
+      propertyPath: initiallyOpen
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5256263387222234105, guid: 836525b3e94d4ed4b8159182b48c2726, type: 3}
       propertyPath: m_Name
       value: Banner
@@ -1647,6 +1679,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 836525b3e94d4ed4b8159182b48c2726, type: 3}
+--- !u!114 &1800000001 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8483671891622209451, guid: 836525b3e94d4ed4b8159182b48c2726, type: 3}
+  m_PrefabInstance: {fileID: 6283290227185826121}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21f1783be39d4dfdab8ed6aac3b01b44, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Items.BannerRoll
 --- !u!1001 &7656935635864185580
 PrefabInstance:
   m_ObjectHideFlags: 0

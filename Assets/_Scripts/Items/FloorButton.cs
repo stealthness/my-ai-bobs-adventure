@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using _Scripts.player;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _Scripts.Items
 {
@@ -17,6 +18,7 @@ namespace _Scripts.Items
         [SerializeField] private Sprite activePressedSprite;
         [SerializeField] private Sprite activeUnpressedSprite;
         [SerializeField] private Sprite inactiveSprite;
+        [SerializeField] private UnityEvent<bool> onPressedChanged = new UnityEvent<bool>();
 
         private readonly HashSet<Collider2D> _playerContacts = new HashSet<Collider2D>();
         private SpriteRenderer _spriteRenderer;
@@ -67,6 +69,7 @@ namespace _Scripts.Items
             IsPressed = isPressed;
             UpdateSprite();
             OnStateChanged?.Invoke(IsPressed);
+            onPressedChanged.Invoke(IsPressed);
         }
 
         private void UpdateSprite()
