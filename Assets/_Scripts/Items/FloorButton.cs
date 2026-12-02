@@ -5,19 +5,24 @@ using UnityEngine;
 
 namespace _Scripts.Items
 {
+    /// <summary>
+    /// This class represents a floor button in the game. It can be pressed by the player character to trigger actions.
+    /// The button can be initially active or inactive, and it changes its sprite based on its state (pressed or unpressed).
+    /// It also raises an event when its state changes.
+    /// </summary>
     [RequireComponent(typeof(SpriteRenderer), typeof(Collider2D))]
     public class FloorButton : MonoBehaviour
     {
         [SerializeField] private bool initiallyActive = true;
-        [SerializeField] private Sprite activeOnSprite;
-        [SerializeField] private Sprite activeOffSprite;
+        [SerializeField] private Sprite activePressedSprite;
+        [SerializeField] private Sprite activeUnpressedSprite;
         [SerializeField] private Sprite inactiveSprite;
 
         private readonly HashSet<Collider2D> _playerContacts = new HashSet<Collider2D>();
         private SpriteRenderer _spriteRenderer;
 
         public bool IsActive => initiallyActive;
-        public bool IsOn { get; private set; }
+        public bool IsPressed { get; private set; }
         public event Action<bool> OnStateChanged;
 
         private void Awake()
@@ -34,9 +39,9 @@ namespace _Scripts.Items
                 return;
             }
 
-            if (_playerContacts.Add(other) && !IsOn)
+            if (_playerContacts.Add(other) && !IsPressed)
             {
-                SetOn(true);
+                SetPressed(true);
             }
         }
 
@@ -44,29 +49,29 @@ namespace _Scripts.Items
         {
             if (_playerContacts.Remove(other) && _playerContacts.Count == 0)
             {
-                SetOn(false);
+                SetPressed(false);
             }
         }
 
         private void OnDisable()
         {
             _playerContacts.Clear();
-            if (IsOn)
+            if (IsPressed)
             {
-                SetOn(false);
+                SetPressed(false);
             }
         }
 
-        private void SetOn(bool isOn)
+        private void SetPressed(bool isPressed)
         {
-            IsOn = isOn;
+            IsPressed = isPressed;
             UpdateSprite();
-            OnStateChanged?.Invoke(IsOn);
+            OnStateChanged?.Invoke(IsPressed);
         }
 
         private void UpdateSprite()
         {
-            _spriteRenderer.sprite = !initiallyActive ? inactiveSprite : IsOn ? activeOnSprite : activeOffSprite;
+            _spriteRenderer.sprite = !initiallyActive ? inactiveSprite : IsPressed ? activePressedSprite : activeUnpressedSprite;
         }
     }
 }
