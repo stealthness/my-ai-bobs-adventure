@@ -116,5 +116,8 @@ InitTestScene*.unity*
 .idea/
 *.xml
 
-/[Aa]ssets/[Ss]ounds/[Mm]usic/
-/[Aa]ssets/[Ss]ounds/[Ss]ounFX/
+# Sound assets are provided locally; keep documentation and Unity metadata.
+/[Aa]ssets/[Ss]ounds/**/*
+!/[Aa]ssets/[Ss]ounds/**/
+!/[Aa]ssets/[Ss]ounds/**/*.meta
+!/[Aa]ssets/[Ss]ounds/README.md
