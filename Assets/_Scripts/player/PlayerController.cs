@@ -1,3 +1,4 @@
+using _Scripts.Items;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,10 +12,35 @@ namespace _Scripts.player
     public class PlayerController : MonoBehaviour
     {
         private PlayerMovement _movement;
+        private IActionable _currentActionable;
 
         private void Awake()
         {
             _movement = GetComponent<PlayerMovement>();
+        }
+
+        /// <summary>Called by an actionable object when the player enters its range.</summary>
+        public void SetActionable(IActionable actionable)
+        {
+            _currentActionable = actionable;
+        }
+
+        /// <summary>Called by an actionable object when the player leaves its range.</summary>
+        public void ClearActionable(IActionable actionable)
+        {
+            if (_currentActionable == actionable)
+            {
+                _currentActionable = null;
+            }
+        }
+
+        // Bound to the "Interact" action (key 'E').
+        private void OnInteract(InputValue value)
+        {
+            if (isActiveAndEnabled && value.isPressed)
+            {
+                _currentActionable?.PerformAction();
+            }
         }
 
         private void OnMove(InputValue value)
@@ -32,6 +58,7 @@ namespace _Scripts.player
                 _movement.RequestJump();
             }
         }
+        
 
         private void OnDisable()
         {
