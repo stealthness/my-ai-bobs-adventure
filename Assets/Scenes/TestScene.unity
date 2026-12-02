@@ -2661,6 +2661,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1757204852}
     m_Modifications:
+    - target: {fileID: 7718305388851456433, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
+      propertyPath: initiallyOn
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7883061380765163712, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
       propertyPath: m_Name
       value: ButtonStand

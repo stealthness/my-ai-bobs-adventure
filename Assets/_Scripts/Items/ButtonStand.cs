@@ -78,6 +78,7 @@ namespace _Scripts.Items
 
         public void PerformAction()
         {
+            Debug.Log("ButtonStand PerformAction called");
             Toggle();
             OnPerformAction?.Invoke(IsOn);
             onPerformAction.Invoke(IsOn);

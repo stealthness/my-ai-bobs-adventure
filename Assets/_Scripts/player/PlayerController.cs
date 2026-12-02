@@ -40,6 +40,7 @@ namespace _Scripts.player
         {
             if (isActiveAndEnabled && value.isPressed)
             {
+                Debug.Log("E Interact presses");
                 _currentActionable?.PerformAction();
             }
         }
