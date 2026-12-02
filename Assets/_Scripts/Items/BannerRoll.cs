@@ -12,6 +12,7 @@ namespace _Scripts.Items
         [SerializeField] private bool initiallyOpen = true;
         [SerializeField] private Sprite openSprite;
         [SerializeField] private Sprite closedSprite;
+        [SerializeField] private Sprite[] bannerSprites;
 
         private SpriteRenderer _spriteRenderer;
 
@@ -21,12 +22,29 @@ namespace _Scripts.Items
         {
             _spriteRenderer = GetComponent<SpriteRenderer>();
             SetOpen(initiallyOpen);
+            if (bannerSprites.Length > 0)
+            {
+                openSprite = bannerSprites[0];
+            }
         }
+        
+        public void SetOpen(bool isOpen, int bannerIndex)
+        {
+            IsOpen = isOpen;
+            if (bannerIndex >= 0 && bannerIndex < bannerSprites.Length)
+            {
+                _spriteRenderer.sprite = IsOpen ? bannerSprites[bannerIndex] : closedSprite;
+            }
+            else
+            {
+                _spriteRenderer.sprite = IsOpen ? openSprite : closedSprite;
+            }
+        }
+        
 
         public void SetOpen(bool isOpen)
         {
-            IsOpen = isOpen;
-            _spriteRenderer.sprite = IsOpen ? openSprite : closedSprite;
+            SetOpen(isOpen,0);
         }
 
         public void Open()
