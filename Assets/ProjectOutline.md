@@ -33,6 +33,11 @@ A simple platformer game with the following features:
 - Enemies will be placed strategically to provide challenges.
 - Collectible items will be placed throughout the levels. Most will be visible, while some will be hidden and require actions to obtain.
 - Enemies will have simple patrol patterns. Most will cause an instant loss of life on contact. Some will require the player to interact with them in some way to avoid or disable them.
+- We will use a hybrid approach to room creation. We will use one general room scene. Then use ScriptableObjects to define the room layout, enemies, collectibles and other properties. This will allow us to create new rooms without having to create new scenes. Instaiate  when the room is loaded. This will also allow us to easily create new rooms and modify existing ones without having to modify the scene itself.
+- We will create a `RoomManager` that will manage the loading and unloading of rooms, and the transition between rooms. The room manager will also manage the player's position when entering and exiting rooms. This manager will use RoomBuilder to build a room based on a `RoomDefinitionScriptableObject`. The RoomManager ,will also use `RoomBuilder` to instaiate the room based on the `RoomDefinitionScriptableObject` when the room is loaded.
+- We will create a `RoomDefinitionScriptableObject` that will define the properties of a room, such as the room name, the layout, the enemies, the collectibles and other properties. This will allow us to easily create new rooms and modify existing ones without having to modify the scene itself.
+- A `RoomBuilder` will be created to build the room based on the `RoomDefinitionScriptableObject`.
+- We will add Unityeditor script to allow us to change rooms, change the room properties in the editor and create new rooms without having to modify the scene itself.
 
 **Platforms**
 
