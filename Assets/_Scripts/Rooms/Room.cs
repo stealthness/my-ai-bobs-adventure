@@ -2,13 +2,8 @@
 
 namespace _Scripts.Rooms
 {
-    /// <summary>
-    /// A class that represent the room in the game.
-    /// </summary>
+    /// <summary>Identifies the root of an authored room prefab.</summary>
     public class Room : MonoBehaviour
     {
-        [SerializeField] private RoomDefinitionScriptableObject roomDefinitionScriptableObjectObj;
-        [SerializeField] private string roomName;
-        private Vector3 _respawnPosition;
     }
 }

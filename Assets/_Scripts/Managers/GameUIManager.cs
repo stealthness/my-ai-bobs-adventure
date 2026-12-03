@@ -41,6 +41,17 @@ namespace _Scripts.Managers
             scoreText.text = score.ToString();
         }
 
+        public void UpdateRoomName(string roomName)
+        {
+            if (roomNameText == null)
+            {
+                Debug.LogError("Room name text is not assigned.", this);
+                return;
+            }
+
+            roomNameText.text = roomName;
+        }
+
         public void UpdateLives(int lives)
         {
             for (int i = 0; i < livesSprites.Length; i++)

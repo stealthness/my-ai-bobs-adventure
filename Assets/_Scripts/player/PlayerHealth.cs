@@ -31,13 +31,12 @@ namespace _Scripts.player
             _movement = GetComponent<PlayerMovement>();
             _controller = GetComponent<PlayerController>();
             _spriteRenderer = GetComponent<SpriteRenderer>();
-            //_respawnPosition = _body.position;
-            _respawnPosition = Vector2.zero;
             Lives = StartingLives;
         }
 
         private void Start()
         {
+            _respawnPosition = transform.position;
             UpdateLivesUI();
         }
 

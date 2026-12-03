@@ -1,15 +1,28 @@
-﻿using UnityEngine;
+using _Scripts.Managers;
+using UnityEngine;
 
 namespace _Scripts.Rooms
 {
-    /// <summary>
-    /// The room manager is responsible for managing the rooms in the game. It keeps track of the current room,
-    /// loads new rooms, and handles transitions between rooms. It also manages the player's position when entering and
-    /// exiting rooms. The RoomManager uses RoomBuilder to build a room based on a RoomDefinitionScriptableObject.
-    /// </summary>
-    public class RoomManager
+    /// <summary>Loads the starting room and updates the room display.</summary>
+    [RequireComponent(typeof(RoomBuilder))]
+    public class RoomManager : MonoBehaviour
     {
-        [SerializeField] private Room[] _rooms;
-        private Room _currentRoom;
+        [SerializeField] private RoomDefinitionScriptableObject startingRoom;
+        [SerializeField] private GameUIManager gameUI;
+
+        public Room CurrentRoom { get; private set; }
+
+        private void Start()
+        {
+            if (startingRoom == null || startingRoom.RoomPrefab == null ||
+                string.IsNullOrWhiteSpace(startingRoom.RoomName) || gameUI == null)
+            {
+                Debug.LogError("RoomManager requires a starting room with a name and prefab, and a GameUIManager.", this);
+                return;
+            }
+
+            CurrentRoom = GetComponent<RoomBuilder>().Build(startingRoom);
+            gameUI.UpdateRoomName(startingRoom.RoomName);
+        }
     }
 }
