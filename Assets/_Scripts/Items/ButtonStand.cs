@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using _Scripts.player;
 using UnityEngine;
 using UnityEngine.Events;
@@ -24,6 +25,10 @@ namespace _Scripts.Items
         [SerializeField] private string actionMessage = "button stand is available to press";
         [SerializeField] private UnityEvent<bool> onPerformAction = new UnityEvent<bool>();
 
+        private readonly Dictionary<Collider2D, PlayerController> _playerContacts =
+            new Dictionary<Collider2D, PlayerController>();
+        private readonly List<Collider2D> _overlaps = new List<Collider2D>();
+        private Collider2D _collider;
         private SpriteRenderer _spriteRenderer;
         private Coroutine _pressRoutine;
 
@@ -35,25 +40,63 @@ namespace _Scripts.Items
 
         private void Awake()
         {
+            _collider = GetComponent<Collider2D>();
             _spriteRenderer = GetComponent<SpriteRenderer>();
             IsOn = initiallyOn;
             UpdateSprite();
         }
 
+        private void OnEnable()
+        {
+            var filter = new ContactFilter2D { useTriggers = false };
+            filter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+            _collider.Overlap(filter, _overlaps);
+            foreach (Collider2D other in _overlaps)
+            {
+                if (!Physics2D.GetIgnoreCollision(_collider, other))
+                {
+                    RegisterPlayer(other);
+                }
+            }
+            _overlaps.Clear();
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.isTrigger) return;
-
-            var player = other.GetComponentInParent<PlayerController>();
-            if (player != null)
+            if (!isActiveAndEnabled || other.isTrigger)
             {
+                return;
+            }
+
+            RegisterPlayer(other);
+        }
+
+        private void RegisterPlayer(Collider2D other)
+        {
+            var player = other.GetComponentInParent<PlayerController>();
+            if (player != null && !_playerContacts.ContainsKey(other))
+            {
+                _playerContacts.Add(other, player);
                 player.SetActionable(this);
             }
         }
 
         private void OnTriggerExit2D(Collider2D other)
         {
-            var player = other.GetComponentInParent<PlayerController>();
+            if (!_playerContacts.TryGetValue(other, out PlayerController player))
+            {
+                return;
+            }
+
+            _playerContacts.Remove(other);
+            foreach (PlayerController remainingPlayer in _playerContacts.Values)
+            {
+                if (remainingPlayer == player)
+                {
+                    return;
+                }
+            }
+
             if (player != null)
             {
                 player.ClearActionable(this);
@@ -62,6 +105,15 @@ namespace _Scripts.Items
 
         private void OnDisable()
         {
+            foreach (PlayerController player in _playerContacts.Values)
+            {
+                if (player != null)
+                {
+                    player.ClearActionable(this);
+                }
+            }
+            _playerContacts.Clear();
+
             if (_pressRoutine != null)
             {
                 StopCoroutine(_pressRoutine);
@@ -69,6 +121,7 @@ namespace _Scripts.Items
             }
 
             IsPressed = false;
+            UpdateSprite();
         }
 
         public string GetActionMessage()
@@ -78,6 +131,11 @@ namespace _Scripts.Items
 
         public void PerformAction()
         {
+            if (!isActiveAndEnabled || IsPressed)
+            {
+                return;
+            }
+
             Debug.Log("ButtonStand PerformAction called");
             Toggle();
             OnPerformAction?.Invoke(IsOn);
@@ -86,13 +144,12 @@ namespace _Scripts.Items
 
         public void Toggle()
         {
-            IsOn = !IsOn;
-
-            if (_pressRoutine != null)
+            if (!isActiveAndEnabled || IsPressed)
             {
-                StopCoroutine(_pressRoutine);
+                return;
             }
 
+            IsOn = !IsOn;
             _pressRoutine = StartCoroutine(ShowPressed());
         }
 
