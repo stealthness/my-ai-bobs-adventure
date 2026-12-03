@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3368576718166214698}
   - component: {fileID: 1409338951545388252}
   - component: {fileID: 7215626764980730214}
+  - component: {fileID: 5091283379610001234}
   m_Layer: 0
   m_Name: Bob
   m_TagString: Player
@@ -227,3 +228,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1d453701d8c411ea3cc2ff4aaf90c96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5091283379610001234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3731449405018895215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 071b54411df84719a3c4ce3eef8d2cb4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_Scripts.player.PlayerHealth

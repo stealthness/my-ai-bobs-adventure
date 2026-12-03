@@ -36,5 +36,19 @@ namespace _Scripts.Managers
         {
             scoreText.text = score.ToString();
         }
+
+        public void UpdateLives(int lives)
+        {
+            for (int i = 0; i < livesSprites.Length; i++)
+            {
+                if (livesSprites[i] == null)
+                {
+                    Debug.LogError($"Life sprite at index {i} is not assigned.", this);
+                    continue;
+                }
+
+                livesSprites[i].SetActive(i < lives);
+            }
+        }
     }
 }

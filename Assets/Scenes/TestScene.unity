@@ -1142,6 +1142,8 @@ GameObject:
   - component: {fileID: 548524448}
   - component: {fileID: 548524447}
   - component: {fileID: 548524450}
+  - component: {fileID: 548524451}
+  - component: {fileID: 548524452}
   m_Layer: 0
   m_Name: Ghost
   m_TagString: Untagged
@@ -1291,6 +1293,30 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &548524451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 548524445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d76b56585ad477baddacd0a556e6091, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Enemy.EnemyMovement2D
+--- !u!114 &548524452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 548524445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d58911d099c4917abf993ecfa595260, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Enemy.Ghost
 --- !u!50 &548524450
 Rigidbody2D:
   serializedVersion: 5

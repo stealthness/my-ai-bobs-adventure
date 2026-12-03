@@ -48,6 +48,13 @@ namespace _Scripts.player
             _jumpRequestNeedsFirstCheck = false;
         }
 
+        public void ResetAfterRespawn()
+        {
+            CancelJump();
+            _lastGroundedTime = float.NegativeInfinity;
+            _jumpConsumedWhileGrounded = false;
+        }
+
         private void FixedUpdate()
         {
             float verticalSpeed = _body.linearVelocity.y;
