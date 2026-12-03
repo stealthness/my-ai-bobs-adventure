@@ -33,6 +33,11 @@ namespace _Scripts.Items
             _spriteRenderer = GetComponent<SpriteRenderer>();
             UpdateSprite();
         }
+
+        public void Toggle()
+        {
+            ActivateFloorButton(!IsActive);
+        }
         
         public void ActivateFloorButton(bool isActive)
         {
@@ -93,7 +98,7 @@ namespace _Scripts.Items
             OnStateChanged?.Invoke(IsPressed);
             onPressedChanged.Invoke(IsPressed);
         }
-
+        
         private void UpdateSprite()
         {
             _spriteRenderer.sprite = !IsActive ? inactiveSprite : IsPressed ? activePressedSprite : activeUnpressedSprite;
