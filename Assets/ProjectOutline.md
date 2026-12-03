@@ -122,17 +122,14 @@ A simple platformer game with the following features:
 
 ## 4. Technical and Development Considerations
 
-### 4.1 Milestones and Development Plan
-The following milestones will be used to track the development of the game:
-- Milestone 1: Create a basic player controller that allows the player to move left and right, jump, and interact with objects.
-- Milestone 2: Create a basic room with a simple layout, including platforms, enemies, and collectibles.
-- Milestone 3: Expand the rooms to include more complex layouts, including ladders, ropes, and other interactive elements and overall layout ofroom connectivity.
-- Milestone 4: Implement a basic save and load system that allows the player to save their progress and continue from where they left off, or some limited modified version that allows saving when next to a save point.
+### 4.1 Technical Considerations
+- The CodingStandards.md document will be followed to ensure that the code is clean, readable, and maintainable.
 
-### 4.2 Reuse Existing Solutions
+### 4.2 Game Specific Considerations
 - Due to the limitation that pixel-perfect display is not totaly possible in Unity, I will need to consider how to best implement the pixel art style and ensure that the game looks good on different screen sizes and resolutions.
 - Collision detection should be pixel-perfect, but I will need to consider how to best implement this and ensure that the player can interact with the environment in a way that feels natural and intuitive. When Bob hit an imoveable object, he should not be able to move through it and will not bounce off it, but should be able to slide along it. When Bob hit a movable object, he should be able to push it, but not pull it. When Bob hit a ladder or rope, he should be able to climb up and down it, but not jump off of it. When Bob hit a pole, he should be able to slide down it, but not jump off of it.
 - Try not to reinvent the wheel. Use existing assets and code where possible. For example, use the Player Input System and collision detection systems provided by Unity.
+- Player Bob will be able to interact with NPC and objects in the enviroment. When an option is avaiable, the player will be informed through a visual prompt. The player will then be able to press an action button, "E", to interact with the NPC or object. The interaction will be context sensitive, and will depend on the NPC or object being interacted with. The room design will be such the player will only be able to interact with one NPC or object at a time. The player will not be able to interact with multiple NPCs or objects at the same time.
 
 ### 4.3 Level Construction and Tiling
 
@@ -140,10 +137,6 @@ The following milestones will be used to track the development of the game:
 - I will need to consider the pros and cons of using tiling, and how it will affect the level design and performance of the game.
 - I will start intially with a simple level design that does not use tiling, and then consider adding tiling later if it is deemed necessary.
 
-### 4.4 Code Quality and Project Management
-
-- Use best practices for coding and project management.
-- This includes using version control, writing clean and maintainable code, and following the SOLID principles of object-oriented design.
 
 ## 5. Non-Game Project Goals
 

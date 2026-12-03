@@ -10,11 +10,11 @@ The project is developed as a learning exercise, with an emphasis on learning Un
 
 ## Required Documentation
 
-Before making changes, consult the following documents:
+Before making changes, consult the following documentsen available in the project repository:
 
 - `ProjectOutline.md` - Game concept and feature requirements.
 - `DevelopmentRoadmap.md` - Development stages and completion criteria.
-- `CodingStandars.md` - Coding conventions and implementation guidelines.
+- `CodingStandards.md` - Coding conventions and implementation guidelines.
 
 ## Development Instructions
 
@@ -36,4 +36,4 @@ Provide a short summary of, if applicable:
 4. Any potential issues or limitations.
 5. What needs to be tested in Unity.
 6. Whether the task meets the relevant roadmap completion criteria.
-7. Privide a suitable commit message starting "Copilot generated code:"
+7. Privide a suitable commit message starting "Copilot generated code:", do not commit code as will be reviewed and tested before committing.

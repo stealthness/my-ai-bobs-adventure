@@ -24,9 +24,24 @@ namespace _Scripts.Managers
             Instance = this;
         }
 
+        private void Start()
+        {
+            ResetScore();
+        }
+
         public void AddScore(int amount)
         {
             Score += amount;
+            GameUIManager.Instance?.UpdateScoreText(Score);
+        }
+        
+        /// <summary>
+        /// Resets the player's score to zero and updates the UI accordingly. This method can be called when starting a
+        /// new game or when the player loses all lives.
+        /// </summary>
+        public void ResetScore()
+        {
+            Score = 0;
             GameUIManager.Instance?.UpdateScoreText(Score);
         }
     }

@@ -1,6 +1,7 @@
 ﻿using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _Scripts.Managers
 {
@@ -12,9 +13,9 @@ namespace _Scripts.Managers
 
         public static GameUIManager Instance;
         
-        public TextMeshProUGUI scoreText;
-        public GameObject[] livesSprites;
-        public TextMeshProUGUI roomNameText;
+        [SerializeField] private TextMeshProUGUI scoreText;
+        [SerializeField] private GameObject[] livesSprites;
+        [SerializeField] private TextMeshProUGUI roomNameText;
         
         private int _score;
         
@@ -34,12 +35,14 @@ namespace _Scripts.Managers
             _score = 0;
         }
 
-
+        /// <summary>
+        /// Updates the score text in the UI to reflect the current score. This method should be called whenever the
+        /// player's score changes.
+        /// </summary>
+        /// <param name="score"></param>
         public void UpdateScoreText(int score)
         {
-            _score += score;
             scoreText.text = _score.ToString();
-            
         }
     }
 }
