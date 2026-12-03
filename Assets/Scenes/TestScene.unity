@@ -1455,6 +1455,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6735469027196158381, guid: ddb8110e73874be4595b2c3565b83f00, type: 3}
   m_PrefabInstance: {fileID: 7656935635864185580}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1133723048 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6468814921431476887, guid: ddb8110e73874be4595b2c3565b83f00, type: 3}
+  m_PrefabInstance: {fileID: 7656935635864185580}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453796239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2089a499394cd1b665f573f2b8eacf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1134323607
 GameObject:
   m_ObjectHideFlags: 0
@@ -2664,6 +2675,34 @@ PrefabInstance:
     - target: {fileID: 7718305388851456433, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
       propertyPath: initiallyOn
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7718305388851456433, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
+      propertyPath: onPerformAction.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7718305388851456433, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
+      propertyPath: onPerformAction.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7718305388851456433, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
+      propertyPath: onPerformAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1133723048}
+    - target: {fileID: 7718305388851456433, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
+      propertyPath: onPerformAction.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7718305388851456433, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
+      propertyPath: onPerformAction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ActivateFloorButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 7718305388851456433, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
+      propertyPath: onPerformAction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _Scripts.Items.FloorButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7718305388851456433, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
+      propertyPath: onPerformAction.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7883061380765163712, guid: 14e613c3a6021894f9f19a914240e951, type: 3}
       propertyPath: m_Name

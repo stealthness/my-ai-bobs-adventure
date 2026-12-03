@@ -23,25 +23,46 @@ namespace _Scripts.Items
         private readonly HashSet<Collider2D> _playerContacts = new HashSet<Collider2D>();
         private SpriteRenderer _spriteRenderer;
 
-        public bool IsActive => initiallyActive;
+        public bool IsActive { get; private set; }
         public bool IsPressed { get; private set; }
         public event Action<bool> OnStateChanged;
 
         private void Awake()
         {
+            IsActive = initiallyActive;
             _spriteRenderer = GetComponent<SpriteRenderer>();
             UpdateSprite();
+        }
+        
+        public void ActivateFloorButton(bool isActive)
+        {
+            if (IsActive == isActive) return;
+
+            IsActive = isActive;
+            if (IsActive && _playerContacts.Count > 0)
+            {
+                // Player is already standing on the button when it is activated.
+                SetPressed(true);
+            }
+            else if (!IsActive && IsPressed)
+            {
+                SetPressed(false);
+            }
+            else
+            {
+                UpdateSprite();
+            }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!isActiveAndEnabled || !initiallyActive || other.isTrigger ||
+            if (!isActiveAndEnabled || other.isTrigger ||
                 other.GetComponentInParent<PlayerMovement>() == null)
             {
                 return;
             }
 
-            if (_playerContacts.Add(other) && !IsPressed)
+            if (_playerContacts.Add(other) && IsActive && !IsPressed)
             {
                 SetPressed(true);
             }
@@ -49,11 +70,11 @@ namespace _Scripts.Items
 
         private void OnTriggerExit2D(Collider2D other)
         {
-           
-            if (_playerContacts.Remove(other) && _playerContacts.Count == 0)
+            if (_playerContacts.Remove(other) && _playerContacts.Count == 0 && IsPressed)
             {
                 SetPressed(false);
             }
+        
         }
 
         private void OnDisable()
@@ -75,7 +96,7 @@ namespace _Scripts.Items
 
         private void UpdateSprite()
         {
-            _spriteRenderer.sprite = !initiallyActive ? inactiveSprite : IsPressed ? activePressedSprite : activeUnpressedSprite;
+            _spriteRenderer.sprite = !IsActive ? inactiveSprite : IsPressed ? activePressedSprite : activeUnpressedSprite;
         }
     }
 }
