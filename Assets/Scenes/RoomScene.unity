@@ -1662,7 +1662,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3de9dc9ad894b3398a0b7dc57e36696, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Rooms.RoomManager
-  startingRoom: {fileID: 11400000, guid: 8ca0663f021d97048ba5309ec4d0b881, type: 2}
+  startingRoom: {fileID: 11400000, guid: 31e8891792165f040b9efadf4b84384e, type: 2}
   gameUI: {fileID: 1017484777}
 --- !u!114 &1605131072
 MonoBehaviour:

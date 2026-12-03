@@ -43,3 +43,8 @@ To see the room outside Play mode, select `RoomManager` in RoomScene, choose a
 Starting Room, and click **Load Room Preview**. The preview is temporary and is
 removed before Play mode. Use **Edit Room Prefab** to make and save room layout
 changes, then reload the preview to see them. **Clear Room Preview** removes it.
+Use **Create Blank New Room** to create a room definition and empty prefab, or
+**Copy Starting Room** to create independent copies of the selected definition
+and prefab. Choose a name and location for the definition; both actions select
+and preview the new room. Changes made to shared nested prefabs still affect all
+rooms that use them.
