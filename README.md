@@ -23,7 +23,8 @@ Press **M** to mute or unmute the background music. Muting does not pause it.
 ## Ghost and lives
 
 In TestScene, the stationary ghost costs Bob one of his three lives on contact.
-Bob returns to his starting position in the scene, and the heart display updates.
-After the final life, Bob stops and the Console reports game over; a death scene
-and return to the main menu will be added later. Keep the starting position clear
-of enemies. Room entry points are not implemented yet.
+Bob disappears and his ghost floats to the top of the camera before he respawns
+at his starting position. After the final life, the game-over panel appears; its
+Respawn button restores three lives without resetting the room or score.
+Adjust **Speed** on the BobGhost prefab to tune the effect.
+Keep the starting position clear of enemies. Room entry points are not implemented yet.

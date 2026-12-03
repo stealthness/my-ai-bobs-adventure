@@ -1,7 +1,9 @@
 ﻿using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 namespace _Scripts.Managers
 {
@@ -16,6 +18,8 @@ namespace _Scripts.Managers
         [SerializeField] private TextMeshProUGUI scoreText;
         [SerializeField] private GameObject[] livesSprites;
         [SerializeField] private TextMeshProUGUI roomNameText;
+        [SerializeField] private GameObject gameOverPanel;
+        [SerializeField] private Button respawnButton;
         
         private void Awake()
         {
@@ -48,6 +52,29 @@ namespace _Scripts.Managers
                 }
 
                 livesSprites[i].SetActive(i < lives);
+            }
+        }
+
+        public void ShowGameOver()
+        {
+            if (gameOverPanel == null || respawnButton == null)
+            {
+                Debug.LogError("Game-over panel or respawn button is not assigned.", this);
+                return;
+            }
+
+            gameOverPanel.SetActive(true);
+            if (EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(respawnButton.gameObject);
+            }
+        }
+
+        public void HideGameOver()
+        {
+            if (gameOverPanel != null)
+            {
+                gameOverPanel.SetActive(false);
             }
         }
     }

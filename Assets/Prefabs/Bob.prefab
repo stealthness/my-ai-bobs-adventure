@@ -238,5 +238,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 071b54411df84719a3c4ce3eef8d2cb4, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Scripts.player.PlayerHealth
+  deathGhostPrefab: {fileID: 11400000, guid: fd0447f13d3e4cbeac45123ed206eac3, type: 3}

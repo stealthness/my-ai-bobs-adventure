@@ -64,6 +64,7 @@ namespace _Scripts.player
 
         private void OnDisable()
         {
+            _currentActionable = null;
             _movement.SetHorizontalInput(0f);
             _movement.CancelJump();
         }
