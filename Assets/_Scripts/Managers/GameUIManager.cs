@@ -17,9 +17,6 @@ namespace _Scripts.Managers
         [SerializeField] private GameObject[] livesSprites;
         [SerializeField] private TextMeshProUGUI roomNameText;
         
-        private int _score;
-        
-        
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -30,11 +27,6 @@ namespace _Scripts.Managers
             Instance = this;
         }
 
-        private void Start()
-        {
-            _score = 0;
-        }
-
         /// <summary>
         /// Updates the score text in the UI to reflect the current score. This method should be called whenever the
         /// player's score changes.
@@ -42,7 +34,7 @@ namespace _Scripts.Managers
         /// <param name="score"></param>
         public void UpdateScoreText(int score)
         {
-            scoreText.text = _score.ToString();
+            scoreText.text = score.ToString();
         }
     }
 }
